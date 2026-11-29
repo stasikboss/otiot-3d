@@ -62,7 +62,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 #namePrev .tiles{margin:0;min-height:0;flex-wrap:nowrap}
 #namePrev .tiles i{min-width:38px;height:44px;font-size:28px}
 #bubble .sw{display:inline-block;width:58px;height:58px;border-radius:16px;border:3px solid #fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 3px 8px rgba(40,20,110,.3)}
-#bubble .nm{font-weight:900;font-size:56px;line-height:1.1;direction:rtl;display:flex;gap:1px}
+#bubble .nm{font-weight:900;font-size:56px;line-height:1.1;display:flex;gap:1px}
 #bubble .nm>*{display:inline-block;text-decoration:none}
 #bubble .nm u{text-decoration:underline}
 #bubble .nm b{color:#2b2840}
@@ -88,7 +88,11 @@ html{color-scheme:light}
 
 .card .go{width:100%;border:0;border-radius:18px;padding:13px;font:900 22px Rubik,Arial;color:#fff}
 .card .go:active{transform:scale(.96)}
-  .cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 10px}
+  .langs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:2px 0 8px}
+.langs span{color:#5b5890;font-weight:700;font-size:14px}
+.langs button{border:2px solid transparent;background:rgba(123,92,255,.1);border-radius:14px;font:700 15px Rubik,Arial;color:#6a6699;padding:7px 10px}
+.langs button.on{border-color:#7b5cff;background:#fff;color:#2b2466;box-shadow:0 4px 10px rgba(123,92,255,.3)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 10px}
 .cats span{width:100%;color:#5b5890;font-weight:700;font-size:14px}
 .cats button{border:2px solid transparent;background:rgba(123,92,255,.1);border-radius:14px;font:700 15px Rubik,Arial;color:#6a6699;padding:8px 9px}
 .cats button.on{border-color:#7b5cff;background:#fff;color:#2b2466;box-shadow:0 4px 10px rgba(123,92,255,.3)}
@@ -130,6 +134,7 @@ details button,details select{border:0;background:#ece8ff;border-radius:12px;pad
       <div class="ic" id="icS">🦖</div>
       <h2>קטנטנים</h2>
       <p>גיל 2 · נוגעים ומגלים, בלי טעויות</p>
+      <div class="langs" data-p="small"><span>שפת הלימוד:</span><button data-l="he">עברית</button><button data-l="en">English</button><button data-l="ru">Русский</button></div>
       <div class="cats" data-p="small"><span>מה מתרגלים? (אפשר לבחור כמה)</span><button data-k="L">🔤 אותיות</button><button data-k="N">🔢 מספרים</button><button data-k="C">🎨 צבעים</button></div>
       <div class="pick" data-p="small"><span>דמות:</span><button data-ch="dino">🦖</button><button data-ch="hero">🦸</button></div>
       <input id="nameS" placeholder="שם הילד/ה (לא חובה)" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
@@ -140,6 +145,7 @@ details button,details select{border:0;background:#ece8ff;border-radius:12px;pad
       <div class="ic" id="icB">🦸</div>
       <h2>גדולים</h2>
       <p>גיל 4 · משימות שמתאימות את עצמן</p>
+      <div class="langs" data-p="big"><span>שפת הלימוד:</span><button data-l="he">עברית</button><button data-l="en">English</button><button data-l="ru">Русский</button></div>
       <div class="cats" data-p="big"><span>מה מתרגלים? (אפשר לבחור כמה)</span><button data-k="L">🔤 אותיות</button><button data-k="N">🔢 מספרים</button><button data-k="C">🎨 צבעים</button></div>
       <div class="pick" data-p="big"><span>דמות:</span><button data-ch="dino">🦖</button><button data-ch="hero">🦸</button></div>
       <input id="nameB" placeholder="שם הילד/ה (לא חובה)" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
@@ -157,6 +163,7 @@ details button,details select{border:0;background:#ece8ff;border-radius:12px;pad
     <p>כל הטקסט שמוקרא מנוקד, כדי שמנוע הדיבור של המכשיר יהגה נכון. איכות הקול עצמה תלויה במכשיר.</p>
     <p><b>קטנטנים:</b> כל נגיעה בקובייה משמיעה את שם האות ומילה שמתחילה בה, או סופרת בקול תפוחים. אין תשובה שגויה.</p>
     <p><b>גדולים:</b> כל אות ומספר עוברים שלבים: היכרות ← זיהוי לפי שמיעה ← "באיזו אות מתחילה המילה" או ספירה. טעויות חוזרות מהר יותר, פריטים חדשים נפתחים רק כשהקודמים יושבים, ובשלב מתקדם מופיעות אותיות דומות. הדמות המלווה מרחפת מעל התשובה כשצריך רמז.</p>
+    <p><b>שפת הלימוד:</b> לכל ילד בוחרים עברית, אנגלית או רוסית. באנגלית וברוסית הדיבור הוא הקלטה של קול טבעי (נטען פעם אחת, כ־3 מ"ב). בעברית הדיבור הוא קול המכשיר עם טקסט מנוקד.</p>
     <p><b>מה מתרגלים:</b> בכל כרטיס בוחרים אותיות, מספרים, צבעים או כל שילוב. כשבוחרים כמה, כל מסך מציג סוג אחד בלבד, והסוגים מתחלפים.</p>
     <p><b>צבעים:</b> רק קוביות הצבעים צבועות. קוביות האותיות והמספרים תמיד בצבע שמנת אחיד, כדי שצבע הקובייה לא יבלבל. בגדולים יש גם שאלות כמו "מה הצבע של הבננה?".</p>
     <p><b>שם:</b> אותיות השם נלמדות ראשונות. בגדולים, כל כמה סבבים מגיע סבב "בונים את השם": בוחרים את אותיות השם לפי הסדר. אחרי רבע שעה של משחק מופיעה הצעה להפסקה. ההתקדמות נשמרת במכשיר הזה בלבד.</p>
@@ -176,30 +183,103 @@ details button,details select{border:0;background:#ece8ff;border-radius:12px;pad
 if(!window.THREE){document.getElementById('err').style.display='flex';return;}
 var $=function(id){return document.getElementById(id);};
 
-/* ---------- content (fully pointed for speech) ---------- */
-var LRAW=[['א','אָלֶף','אַרְיֵה','🦁'],['ב','בֵּית','בָּנָנָה','🍌'],['ג','גִּימֶל','גָּמָל','🐫'],['ד','דָּלֶת','דָּג','🐟'],
-['ה','הֵא','הַר','⛰️'],['ו','וָו','וֶרֶד','🌹'],['ז','זַיִן','זֶבְּרָה','🦓'],['ח','חֵית','חָתוּל','🐱'],['ט','טֵית','טְרַקְטוֹר','🚜'],
-['י','יוֹד','יָד','✋'],['כ','כָּף','כֶּלֶב','🐶'],['ל','לָמֶד','לִימוֹן','🍋'],['מ','מֵם','מָטוֹס','✈️'],['נ','נוּן','נָחָשׁ','🐍'],
-['ס','סָמֶךְ','סוּס','🐴'],['ע','עַיִן','עֵץ','🌳'],['פ','פֵּא','פִּיל','🐘'],['צ','צָדִי','צָב','🐢'],['ק','קוֹף','קוֹף','🐒'],
-['ר','רֵישׁ','רַכֶּבֶת','🚂'],['ש','שִׁין','שֶׁמֶשׁ','☀️'],['ת','תָּו','תַּפּוּחַ','🍎']];
-var NNAMES=['אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ','שֵׁשׁ','שֶׁבַע','שְׁמוֹנֶה','תֵּשַׁע','עֶשֶׂר'];
-var LET=LRAW.map(function(r,i){return {id:'L'+i,kind:'L',glyph:r[0],name:r[1],word:r[2],emoji:r[3]};});
-var NUM=NNAMES.map(function(n,i){return {id:'N'+(i+1),kind:'N',glyph:String(i+1),n:i+1,name:n};});
-var CRAW=[['אָדֹם','#e8312f','תּוּת','הַתּוּת','🍓'],['כָּחֹל','#1f6fe5','יָם','הַיָּם','🌊'],['צָהֹב','#ffd319','בָּנָנָה','הַבָּנָנָה','🍌'],
-['יָרֹק','#25b33f','צְפַרְדֵּעַ','הַצְּפַרְדֵּעַ','🐸'],['כָּתֹם','#ff7f11','גֶּזֶר','הַגֶּזֶר','🥕'],['סָגֹל','#8a3fd6','עֲנָבִים','הָעֲנָבִים','🍇'],
-['וָרֹד','#ff7fbf','פְּלָמִינְגּוֹ','הַפְּלָמִינְגּוֹ','🦩'],['חוּם','#8b5a2b','דֹּב','הַדֹּב','🐻'],['שָׁחֹר','#1d1d24','לַיְלָה','הַלַּיְלָה','🌃'],['לָבָן','#f4f4f8','שֶׁלֶג','הַשֶּׁלֶג','⛄']];
-var COL=CRAW.map(function(r,i){return {id:'C'+i,kind:'C',glyph:'',name:r[0],hex:r[1],word:r[2],wordQ:r[3],emoji:r[4]};});
+/* ---------- content: Hebrew (fully pointed), English, Russian ---------- */
+/*LANGDATA-START*/
+var COLHEX=['#e8312f','#1f6fe5','#ffd319','#25b33f','#ff7f11','#8a3fd6','#ff7fbf','#8b5a2b','#1d1d24','#f4f4f8'];
+var COLEMO=['🍓','🌊','🍌','🐸','🥕','🍇','🦩','🐻','🌃','⛄'];
+var LANGS={
+ he:{code:'he-IL',dir:'rtl',label:'עברית',re:/[א-ת]/,
+  letters:[['א','א','אָלֶף','אַרְיֵה','🦁'],['ב','ב','בֵּית','בָּנָנָה','🍌'],['ג','ג','גִּימֶל','גָּמָל','🐫'],['ד','ד','דָּלֶת','דָּג','🐟'],
+   ['ה','ה','הֵא','הַר','⛰️'],['ו','ו','וָו','וֶרֶד','🌹'],['ז','ז','זַיִן','זֶבְּרָה','🦓'],['ח','ח','חֵית','חָתוּל','🐱'],['ט','ט','טֵית','טְרַקְטוֹר','🚜'],
+   ['י','י','יוֹד','יָד','✋'],['כ','כ','כָּף','כֶּלֶב','🐶'],['ל','ל','לָמֶד','לִימוֹן','🍋'],['מ','מ','מֵם','מָטוֹס','✈️'],['נ','נ','נוּן','נָחָשׁ','🐍'],
+   ['ס','ס','סָמֶךְ','סוּס','🐴'],['ע','ע','עַיִן','עֵץ','🌳'],['פ','פ','פֵּא','פִּיל','🐘'],['צ','צ','צָדִי','צָב','🐢'],['ק','ק','קוֹף','קוֹף','🐒'],
+   ['ר','ר','רֵישׁ','רַכֶּבֶת','🚂'],['ש','ש','שִׁין','שֶׁמֶשׁ','☀️'],['ת','ת','תָּו','תַּפּוּחַ','🍎']],
+  nums:['אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ','שֵׁשׁ','שֶׁבַע','שְׁמוֹנֶה','תֵּשַׁע','עֶשֶׂר'],
+  colors:[['אָדֹם','תּוּת','הַתּוּת'],['כָּחֹל','יָם','הַיָּם'],['צָהֹב','בָּנָנָה','הַבָּנָנָה'],['יָרֹק','צְפַרְדֵּעַ','הַצְּפַרְדֵּעַ'],['כָּתֹם','גֶּזֶר','הַגֶּזֶר'],
+   ['סָגֹל','עֲנָבִים','הָעֲנָבִים'],['וָרֹד','פְּלָמִינְגּוֹ','הַפְּלָמִינְגּוֹ'],['חוּם','דֹּב','הַדֹּב'],['שָׁחֹר','לַיְלָה','הַלַּיְלָה'],['לָבָן','שֶׁלֶג','הַשֶּׁלֶג']],
+  conf:{'ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'חת','ח':'הת','ת':'חה','ו':'זי','ז':'ו','ג':'נ','נ':'ג','ס':'ט','ט':'ס','ע':'צ','צ':'ע'},
+  homo:{'א':'ע','ע':'א','כ':'ק','ק':'כ','ט':'ת','ת':'ט'},
+  finals:{'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},
+  praise:['כָּל הַכָּבוֹד!','יוֹפִי!','מְעֻלֶּה!','נָכוֹן מְאוֹד!','אַלּוּפִים!'],
+  t:{thisL:'זוֹ הָאוֹת {n}.',thisN:'זֶה הַמִּסְפָּר {n}.',thisC:'זֶה {n}.',likeL:'כְּמוֹ {w}.',likeC:'כְּמוֹ {w}.',
+   whereL:'אֵיפֹה הָאוֹת {n}?',whereN:'אֵיפֹה הַמִּסְפָּר {n}?',whereC:'אֵיפֹה הַצֶּבַע {n}?',where:'אֵיפֹה {n}?',
+   startsQ:'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה {w}?',colorOf:'מָה הַצֶּבַע שֶׁל {q}?',howMany:'כַּמָּה תַּפּוּחִים יֵשׁ?',
+   touch:'גְּעוּ בַּקֻּבִּיָּה!',again:'נְנַסֶּה שׁוּב.',hello:'שָׁלוֹם',spellIntro:'בּוֹאוּ נִבְנֶה אֶת הַשֵּׁם',final:'{n} סוֹפִית',
+   brk:'כָּל הַכָּבוֹד! הִגִּיעַ זְמַן לְהַפְסָקָה.',test:'שָׁלוֹם! אֲנִי מוּכָן לְשַׂחֵק. אָלֶף, בֵּית, גִּימֶל.'},
+  d:{touch:'גְּעוּ בַּקֻּבִּיָּה',whichL:'בְּאֵיזוֹ אוֹת?',whichC:'אֵיזֶה צֶבַע?',howMany:'כַּמָּה?'}},
+ en:{code:'en-US',dir:'ltr',label:'English',re:/[A-Za-z]/,
+  letters:[['A','Aa','A','apple','🍎'],['B','Bb','B','bear','🐻'],['C','Cc','C','cat','🐱'],['D','Dd','D','dog','🐶'],['E','Ee','E','elephant','🐘'],
+   ['F','Ff','F','fish','🐟'],['G','Gg','G','goat','🐐'],['H','Hh','H','horse','🐴'],['I','Ii','I','ice cream','🍦'],['J','Jj','J','juice','🧃'],
+   ['K','Kk','K','key','🔑'],['L','Ll','L','lion','🦁'],['M','Mm','M','monkey','🐒'],['N','Nn','N','nose','👃'],['O','Oo','O','octopus','🐙'],
+   ['P','Pp','P','pig','🐷'],['Q','Qq','Q','queen','👸'],['R','Rr','R','rabbit','🐰'],['S','Ss','S','sun','☀️'],['T','Tt','T','tiger','🐯'],
+   ['U','Uu','U','umbrella','☂️'],['V','Vv','V','violin','🎻'],['W','Ww','W','whale','🐳'],['X','Xx','X','x-ray','🩻'],['Y','Yy','Y','yo-yo','🪀'],['Z','Zz','Z','zebra','🦓']],
+  nums:['one','two','three','four','five','six','seven','eight','nine','ten'],
+  colors:[['red','a strawberry','is the strawberry'],['blue','the sea','is the sea'],['yellow','a banana','is the banana'],['green','a frog','is the frog'],
+   ['orange','a carrot','is the carrot'],['purple','grapes','are the grapes'],['pink','a flamingo','is the flamingo'],['brown','a bear','is the bear'],
+   ['black','the night','is the night'],['white','snow','is the snow']],
+  conf:{B:'DP',D:'B',P:'QB',Q:'P',M:'NW',N:'MU',W:'M',U:'N',E:'F',F:'E',I:'LJ',L:'I',J:'I'},
+  homo:{C:'KS',K:'CQ',Q:'K',S:'C'},finals:{},
+  praise:['Great job!','Well done!','Awesome!',"That's right!",'You did it!'],
+  t:{thisL:'This is the letter {n}.',thisN:'This is the number {n}.',thisC:'This is {n}.',likeL:'As in {w}.',likeC:'Like {w}.',
+   whereL:'Where is the letter {n}?',whereN:'Where is the number {n}?',whereC:'Where is {n}?',where:'Where is {n}?',
+   startsQ:'Which letter does {w} start with?',colorOf:'What color {q}?',howMany:'How many apples are there?',
+   touch:'Touch a block!',again:'Try again!',hello:'Hello',spellIntro:"Let's build the name",final:'{n}',
+   brk:'Great job! Time for a little break.',test:'Hello! I am ready to play. A, B, C.'},
+  d:{touch:'Touch a block',whichL:'Which letter?',whichC:'What color?',howMany:'How many?'}},
+ ru:{code:'ru-RU',dir:'ltr',label:'Русский',re:/[А-яЁё]/,
+  letters:[['А','Аа','А','арбуз','🍉'],['Б','Бб','бэ','банан','🍌'],['В','Вв','вэ','волк','🐺'],['Г','Гг','гэ','гриб','🍄'],['Д','Дд','дэ','дом','🏠'],
+   ['Е','Ее','е','ель','🌲'],['Ё','Ёё','ё','ёжик','🦔'],['Ж','Жж','жэ','жук','🪲'],['З','Зз','зэ','заяц','🐰'],['И','Ии','и','индюк','🦃'],
+   ['Й','Йй','и краткое','йогурт','🥣'],['К','Кк','ка','кот','🐱'],['Л','Лл','эль','лев','🦁'],['М','Мм','эм','мяч','⚽'],['Н','Нн','эн','нос','👃'],
+   ['О','Оо','о','облако','☁️'],['П','Пп','пэ','пингвин','🐧'],['Р','Рр','эр','рыба','🐟'],['С','Сс','эс','солнце','☀️'],['Т','Тт','тэ','тигр','🐯'],
+   ['У','Уу','у','утка','🦆'],['Ф','Фф','эф','флаг','🚩'],['Х','Хх','ха','хлеб','🍞'],['Ц','Цц','цэ','цветок','🌸'],['Ч','Чч','че','часы','⏰'],
+   ['Ш','Шш','ша','шар','🎈'],['Щ','Щщ','ща','щенок','🐶'],['Ъ','Ъъ','твёрдый знак',null,''],['Ы','Ыы','ы',null,''],['Ь','Ьь','мягкий знак',null,''],
+   ['Э','Ээ','э','эскимо','🍦'],['Ю','Юю','ю','юбка','👗'],['Я','Яя','я','яблоко','🍎']],
+  nums:['один','два','три','четыре','пять','шесть','семь','восемь','девять','десять'],
+  colors:[['красный','клубника','клубника'],['синий','море','море'],['жёлтый','банан','банан'],['зелёный','лягушка','лягушка'],['оранжевый','морковка','морковка'],
+   ['фиолетовый','виноград','виноград'],['розовый','фламинго','фламинго'],['коричневый','медведь','медведь'],['чёрный','ночь','ночь'],['белый','снег','снег']],
+  conf:{'Б':'В','В':'Б','Ш':'Щ','Щ':'Ш','И':'Й','Й':'И','Е':'Ё','Ё':'Е','Ь':'Ъ','Ъ':'Ь','П':'Н','Н':'П','З':'Э','Э':'З'},
+  homo:{},finals:{},
+  praise:['Молодец!','Отлично!','Умница!','Правильно!','Супер!'],
+  t:{thisL:'Это буква {n}.',thisN:'Это число {n}.',thisC:'Это {n} цвет.',likeL:'Как {w}.',likeC:'Как {w}.',
+   whereL:'Где буква {n}?',whereN:'Где число {n}?',whereC:'Где {n} цвет?',where:'Где {n}?',
+   startsQ:'С какой буквы начинается слово {w}?',colorOf:'Какого цвета {q}?',howMany:'Сколько здесь яблок?',
+   touch:'Нажми на кубик!',again:'Попробуй ещё раз!',hello:'Привет',spellIntro:'Давай соберём имя',final:'{n}',
+   brk:'Молодец! Пора немного отдохнуть.',test:'Привет! Давай играть. А, Б, В.'},
+  d:{touch:'Нажми на кубик',whichL:'Какая буква?',whichC:'Какой цвет?',howMany:'Сколько?'}}
+};
+var BUILT={};
+function buildLang(k){if(BUILT[k])return BUILT[k];var L=LANGS[k],pre=k==='he'?'':k+':';
+  var out={
+   L:L.letters.map(function(r,i){return {id:pre+'L'+i,kind:'L',base:r[0],glyph:r[1],name:r[2],word:r[3]||null,emoji:r[4]||''};}),
+   N:L.nums.map(function(n,i){return {id:pre+'N'+(i+1),kind:'N',base:String(i+1),glyph:String(i+1),n:i+1,name:n};}),
+   C:L.colors.map(function(r,i){return {id:pre+'C'+i,kind:'C',base:'',glyph:'',name:r[0],word:r[1],wordQ:r[2],hex:COLHEX[i],emoji:COLEMO[i]};})};
+  BUILT[k]=out;return out;}
+function fmt(s,it){return s.replace('{n}',(it&&it.name)||'').replace('{w}',(it&&it.word)||'').replace('{q}',(it&&it.wordQ)||'');}
+function phrases(L){var t=L.t;function k3(it,a,b,c){return it.kind==='L'?a:(it.kind==='N'?b:c);}
+  var P={
+   like:function(it){return fmt(it.kind==='C'?t.likeC:t.likeL,it);},
+   reveal:function(it){var a=[it.name+'.'];if(it.word)a.push(P.like(it));return a;},
+   intro:function(it){var a=[fmt(k3(it,t.thisL,t.thisN,t.thisC),it)];if(it.word)a.push(P.like(it));a.push(fmt(t.where,it));return a;},
+   id:function(it){return [fmt(k3(it,t.whereL,t.whereN,t.whereC),it)];},
+   initial:function(it){return [it.word+'.',fmt(t.startsQ,it)];},
+   obj:function(it){return [fmt(t.colorOf,it)];},
+   wrong:function(it){return [fmt(k3(it,t.thisL,t.thisN,t.thisC),it),t.again];},
+   count:function(it){return it.name;}};
+  return P;}
+function allPhrases(k){var L=LANGS[k],b=buildLang(k),P=phrases(L),s={},add=function(x){(Array.isArray(x)?x:[x]).forEach(function(y){if(y)s[y]=1;});};
+  ['touch','again','howMany','hello','spellIntro','brk','test'].forEach(function(x){add(L.t[x]);});add(L.praise);
+  b.L.concat(b.N,b.C).forEach(function(it){add(P.reveal(it));add(P.intro(it));add(P.id(it));add(P.wrong(it));
+    if(it.kind==='L'&&it.word)add(P.initial(it));if(it.kind==='C')add(P.obj(it));if(it.kind==='N')add(P.count(it));});
+  return Object.keys(s);}
+/*LANGDATA-END*/
+
 function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
   function c(v){return Math.max(0,Math.min(255,Math.round(v*f)));}return 'rgb('+c(r)+','+c(g)+','+c(b)+')';}
-var CONF={'ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'חת','ח':'הת','ת':'חה','ו':'זי','ז':'ו','ג':'נ','נ':'ג','ס':'ט','ט':'ס','ע':'צ','צ':'ע'};
-var HOMO={'א':'ע','ע':'א','כ':'ק','ק':'כ','ט':'ת','ת':'ט'};
-var FINALS={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
 var NEUTRAL=['#fffaf0','#ece3d3'],INK='#2b2840';
-var PRAISE=['כָּל הַכָּבוֹד!','יוֹפִי!','מְעֻלֶּה!','נָכוֹן מְאוֹד!','אַלּוּפִים!'];
-var TXT={touch:'גְּעוּ בַּקֻּבִּיָּה',thisL:'זוֹ הָאוֹת',thisN:'זֶה הַמִּסְפָּר',whereL:'אֵיפֹה הָאוֹת',whereN:'אֵיפֹה הַמִּסְפָּר',
-  where:'אֵיפֹה',like:'כְּמוֹ',again:'נְנַסֶּה שׁוּב',howMany:'כַּמָּה תַּפּוּחִים יֵשׁ?',howManyShort:'כַּמָּה?',
-  starts:'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה',whichL:'בְּאֵיזוֹ אוֹת?',thisC:'זֶה',whereC:'אֵיפֹה הַצֶּבַע',colorOf:'מָה הַצֶּבַע שֶׁל',whichC:'אֵיזֶה צֶבַע?',hello:'שָׁלוֹם',
-  spellIntro:'בּוֹאוּ נִבְנֶה אֶת הַשֵּׁם',final:'סוֹפִית',brk:'כָּל הַכָּבוֹד! הִגִּיעַ זְמַן לְהַפְסָקָה.',test:'שָׁלוֹם! אֲנִי מוּכָן לְשַׂחֵק. אָלֶף, בֵּית, גִּימֶל.'};
+var lang='he',LG,LET,NUM,COL,CONF,HOMO,FINALS,PRAISE,SP;
+function setLang(k){lang=LANGS[k]?k:'he';LG=LANGS[lang];var b=buildLang(lang);LET=b.L;NUM=b.N;COL=b.C;
+  CONF=LG.conf;HOMO=LG.homo;FINALS=LG.finals;PRAISE=LG.praise;SP=phrases(LG);}
+setLang('he');
 
 /* ---------- save ---------- */
 var KEY='otiot3d_v1', save={content:'both',rate:.8,small:{name:'',stars:0},big:{name:'',stars:0,boxes:{}}};
@@ -207,6 +287,7 @@ try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);
   if(p&&p.small&&p.big){save=p;save.big.boxes=save.big.boxes||{};save.rate=save.rate||.8;}}}catch(e){}
 if(!save.prefill){save.prefill=1;if(!save.small.name)save.small.name='איתמר';if(!save.big.name)save.big.name='יונתן';}
 ['small','big'].forEach(function(k){var p=save[k];if(!p.cats||!p.cats.length){var c=save.content||'both';p.cats=c==='both'?['L','N','C']:[c];}});
+save.small.lang=save.small.lang||'he';save.big.lang=save.big.lang||'he';
 save.small.char=save.small.char||'dino';save.big.char=save.big.char||'hero';
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 
@@ -226,31 +307,52 @@ var sfx={
   giggle:function(){[900,1100,950,1250].forEach(function(f,i){tone(f,i*.07,.1,'sine',.14);});},
   party:function(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,i*.11,.4,'triangle',.2);});}
 };
-var heVoice=null,voicesKnown=false,hasTTS=('speechSynthesis' in window);
-function voiceScore(v){var n=(v.name||'');var s=0;
-  if(/enhanced|premium|neural|natural|wavenet/i.test(n))s+=4;if(/carmit|כרמית/i.test(n))s+=3;if(/google/i.test(n))s+=2;
-  if(/^he[-_]IL$/i.test(v.lang))s+=1;return s;}
-function loadVoices(){try{var v=speechSynthesis.getVoices();if(v&&v.length){voicesKnown=true;heVoice=null;var best=-1;
-  for(var i=0;i<v.length;i++){if(/^(he|iw)/i.test(v[i].lang)){var sc=voiceScore(v[i]);if(sc>best){best=sc;heVoice=v[i];}}}}}catch(e){}
+var hasTTS=('speechSynthesis' in window),VOICE={},voicesKnown=false;
+var LRE={he:/^(he|iw)/i,en:/^en/i,ru:/^ru/i};
+function voiceScore(v,k){var n=v.name||'',s=0;
+  if(/enhanced|premium|neural|natural|wavenet|online/i.test(n))s+=4;if(/carmit|כרמית|samantha|ava|allison|milena|yuri/i.test(n))s+=3;
+  if(/google/i.test(n))s+=2;if(k==='en'&&/en[-_]US/i.test(v.lang))s+=2;if(k==='he'&&/^he[-_]IL$/i.test(v.lang))s+=1;return s;}
+function loadVoices(){try{var v=speechSynthesis.getVoices();if(v&&v.length){voicesKnown=true;
+  ['he','en','ru'].forEach(function(k){var best=-1,bv=null;for(var i=0;i<v.length;i++)if(LRE[k].test(v[i].lang)){var sc=voiceScore(v[i],k);if(sc>best){best=sc;bv=v[i];}}VOICE[k]=bv;});}}catch(e){}
   paintVoice();}
 function paintVoice(){var el=$('vstat');if(!el)return;
-  if(!hasTTS){el.textContent='אין תמיכה בדיבור, המשחק יעבוד עם רמזים חזותיים';return;}
-  if(heVoice)el.textContent='נמצא ('+heVoice.name+')';
-  else if(voicesKnown)el.textContent='לא נמצא. אפשר להתקין קול עברי בהגדרות המכשיר (טקסט לדיבור)';
-  else el.textContent='לא ידוע עדיין, לחצו על בדיקת קול';}
+  var he=!hasTTS?'אין תמיכה בדיבור במכשיר':(VOICE.he?'קול המכשיר ('+VOICE.he.name+')':(voicesKnown?'לא נמצא קול עברי. אפשר להתקין בהגדרות המכשיר (טקסט לדיבור)':'לחצו על בדיקת קול'));
+  var pk=(PACK.en&&PACK.ru)?'קול טבעי מוקלט ✓':(packFail?'קול המכשיר (ההקלטות לא נטענו)':'קול טבעי מוקלט');
+  el.innerHTML='<br>עברית: '+esc(he)+'<br>English / Русский: '+pk;}
 if(hasTTS){try{speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}}
-function canSpeak(){return hasTTS&&(!voicesKnown||!!heVoice);}
-var utts=[],sayTok=0;
-function say(parts,queue){if(!hasTTS)return;
-  var list=(Array.isArray(parts)?parts:[parts]).filter(function(t){return !!t;});
-  function go(){try{if(speechSynthesis.paused)speechSynthesis.resume();
-    list.forEach(function(t){var u=new SpeechSynthesisUtterance(t);u.lang='he-IL';if(heVoice)u.voice=heVoice;u.rate=save.rate||.8;u.pitch=1.1;
-      utts.push(u);if(utts.length>14)utts.shift();speechSynthesis.speak(u);});}catch(e){}}
-  try{if(queue){go();return;}
-    var tok=++sayTok,busy=speechSynthesis.speaking||speechSynthesis.pending;
-    if(busy){speechSynthesis.cancel();setTimeout(function(){if(tok===sayTok)go();},90);}else go();
-  }catch(e){}}
-function hush(){sayTok++;if(hasTTS){try{speechSynthesis.cancel();}catch(e){}}}
+/* recorded clips: one JSON per language, phrase text -> mp3 (base64), decoded on first use */
+var PACK={},packP={},packFail=false;
+function loadPack(k){if(!k||k==='he'||!window.fetch)return Promise.resolve(null);if(PACK[k])return Promise.resolve(PACK[k]);if(packP[k])return packP[k];
+  packP[k]=fetch('voice-'+k+'.json').then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+    .then(function(j){PACK[k]={map:j,buf:{}};paintVoice();return PACK[k];})
+    .catch(function(){packFail=true;packP[k]=null;paintVoice();return null;});
+  return packP[k];}
+function b64ab(t){var bin=atob(t),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer;}
+function clipBuf(k,t){var p=PACK[k];if(!p||!p.map[t]||!ac)return null;if(p.buf[t])return p.buf[t];
+  var pr=new Promise(function(res,rej){try{var q=ac.decodeAudioData(b64ab(p.map[t]),res,rej);if(q&&q.then)q.then(res,rej);}catch(e){rej(e);}});
+  p.buf[t]=pr;pr.catch(function(){delete p.buf[t];});return pr;}
+function canSpeak(){return !!PACK[lang]||(hasTTS&&(!voicesKnown||!!VOICE[lang]));}
+var SQ=[],sBusy=false,sTok=0,curSrc=null,ttsWasBusy=false,keepU=[],vg=null;
+function voiceOut(){if(!vg){vg=ac.createGain();vg.gain.value=1;vg.connect(ac.destination);}return vg;}
+function say(parts,queue,k){k=k||lang;var list=(Array.isArray(parts)?parts:[parts]).filter(function(t){return !!t;});
+  if(!queue)stopSpeech();list.forEach(function(t){SQ.push({t:t,k:k});});if(!sBusy)pump();}
+function stopSpeech(){sTok++;SQ.length=0;sBusy=false;
+  if(curSrc){try{curSrc.onended=null;curSrc.stop();}catch(e){}curSrc=null;}
+  if(hasTTS){try{ttsWasBusy=ttsWasBusy||speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();}catch(e){}}}
+function hush(){stopSpeech();}
+function pump(){if(!SQ.length){sBusy=false;return;}sBusy=true;var it=SQ.shift(),tok=sTok,fin=false;
+  function done(){if(fin||tok!==sTok)return;fin=true;curSrc=null;setTimeout(function(){if(tok===sTok)pump();},120);}
+  var bp=clipBuf(it.k,it.t);
+  if(bp){bp.then(function(buf){if(tok!==sTok)return;
+      try{if(ac.state==='suspended')ac.resume();var src=ac.createBufferSource();src.buffer=buf;src.connect(voiceOut());src.onended=done;curSrc=src;src.start();
+        setTimeout(done,buf.duration*1000+1200);}catch(e){speakTTS(it,done);}},
+    function(){if(tok===sTok)speakTTS(it,done);});}
+  else{var d=ttsWasBusy?100:0;ttsWasBusy=false;setTimeout(function(){if(tok===sTok)speakTTS(it,done);},d);}}
+function speakTTS(it,done){if(!hasTTS){setTimeout(done,250);return;}
+  try{if(speechSynthesis.paused)speechSynthesis.resume();
+    var u=new SpeechSynthesisUtterance(it.t);u.lang=LANGS[it.k].code;if(VOICE[it.k])u.voice=VOICE[it.k];
+    u.rate=save.rate||.8;u.pitch=1.1;u.onend=done;u.onerror=done;keepU.push(u);if(keepU.length>12)keepU.shift();
+    speechSynthesis.speak(u);setTimeout(done,1600+it.t.length*120/(save.rate||.8));}catch(e){done();}}
 
 /* ---------- three setup ---------- */
 var canvas=$('c'),renderer;
@@ -423,7 +525,7 @@ function showApples(n,stepMs,count){
     var a=apples[i];a.userData.x=-(ix-(inRow-1)/2)*sp;
     a.userData.y=(n<=5?2.05:(row===0?2.25:1.4));a.userData.ph=i;
     later(i*stepMs,function(){if(tok!==appleTok)return;a.visible=true;a.scale.setScalar(.001);
-      if(count){sfx.tick(i);say(NNAMES[i],i>0);}
+      if(count){sfx.tick(i);say(SP.count(NUM[i]),i>0);}
       tween(.4,function(k){a.scale.setScalar(Math.max(.001,backOut(k)));});});
   })(i);}
 }
@@ -541,8 +643,7 @@ function party(){sfx.party();burst(-2,1,2,50);burst(2,1,2,50);mascotCheer();
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function itemHTML(it){return it.kind==='C'?'<span class="sw" style="background:'+it.hex+'"></span>':'<span class="g">'+it.glyph+'</span>';}
 function nameHTML(it){return '<span class="w">'+it.name+'</span>';}
-function thisIs(it){return (it.kind==='L'?TXT.thisL:it.kind==='N'?TXT.thisN:TXT.thisC)+' '+it.name;}
-function wordHTML(it){var m=it.word.match(/^.[֑-ׇ]*/),f=m?m[0]:it.word.charAt(0);
+function wordHTML(it){if(!it.word)return '';var m=it.word.match(/^.[֑-ׇ]*/),f=m?m[0]:it.word.charAt(0);
   return '<span class="w"><b>'+f+'</b>'+it.word.slice(f.length)+'</span>';}
 
 /* ---------- game state ---------- */
@@ -550,8 +651,8 @@ var mode=null,cats=['L','N','C'],locked=true,nameLetters=[];
 function has(k){return cats.indexOf(k)>=0;}
 var ORDER=['L','N','C'];
 var target=null,qtype='',firstTry=true,hinted=false,roundId=0,lastTarget=null,lastPrompt=null;
-function parseName(s){var out=[];(s||'').split('').forEach(function(ch){ch=FINALS[ch]||ch;
-  for(var i=0;i<LET.length;i++)if(LET[i].glyph===ch&&out.indexOf(LET[i])<0)out.push(LET[i]);});return out;}
+function parseName(s){var out=[];(s||'').split('').forEach(function(ch){ch=FINALS[ch]||ch.toUpperCase();
+  for(var i=0;i<LET.length;i++)if(LET[i].base===ch&&out.indexOf(LET[i])<0)out.push(LET[i]);});return out;}
 
 /* --- toddler mode --- */
 var seenSmall={},smallKind='L',smallTaps=0;
@@ -566,11 +667,11 @@ function pickSmall(){
   if(!pool.length)pool=LET.filter(function(x){return on.indexOf(x)<0;});
   return rnd(pool);
 }
-function smallIdle(){setBubble('<span class="e">👆</span><span class="w">'+TXT.touch+'</span>');}
+function smallIdle(){setBubble('<span class="e">👆</span><span class="w">'+LG.d.touch+'</span>');}
 function startSmall(){
   smallKind=cats[0];smallTaps=0;
   for(var i=0;i<3;i++){var b=makeBlock(pickSmall());place(b,i,3);popIn(b,150+i*180);}
-  smallIdle();lastPrompt=TXT.touch;say(lastPrompt,true);mascotHome();touchAct();
+  smallIdle();lastPrompt=LG.t.touch;say(lastPrompt,true);mascotHome();touchAct();
   later(900,function(){locked=false;});
 }
 var cur=null,revealId=0;
@@ -584,11 +685,11 @@ function tapSmall(b){
   mascotTo(-Math.min(halfW(FZ)-.65,1.7),1.5,FZ);
   if(it.kind==='L'){
     setBubble('<span class="g">'+it.glyph+'</span>'+wordHTML(it));
-    lastPrompt=[it.name,it.word];say(lastPrompt);dur=3000;
-    later(700,function(){if(id===revealId)popEmoji(it.emoji,b.focusScale||1.3);});
+    lastPrompt=SP.reveal(it);say(lastPrompt);dur=it.word?3200:2200;
+    if(it.emoji)later(700,function(){if(id===revealId)popEmoji(it.emoji,b.focusScale||1.3);});
   }else if(it.kind==='C'){
     setBubble(itemHTML(it)+nameHTML(it));
-    lastPrompt=[it.name,TXT.like+' '+it.word];say(lastPrompt);dur=3000;
+    lastPrompt=SP.reveal(it);say(lastPrompt);dur=3200;
     later(700,function(){if(id===revealId)popEmoji(it.emoji,b.focusScale||1.3);});
   }else{
     setBubble('<span class="g">'+it.glyph+'</span><span class="w">'+it.name+'</span>');
@@ -601,7 +702,7 @@ function tapSmall(b){
     var sw=cats.length>1&&(++smallTaps)%4===0;if(sw)smallKind=nextSmallKind();
     endReveal();mascotHome();
     if(sw)blocks.slice().forEach(function(o){if(o.busy||o.dead)return;var sl=o.slot;shrink(o,function(){respawn(sl);});});
-    smallIdle();lastPrompt=TXT.touch;touchAct();
+    smallIdle();lastPrompt=LG.t.touch;touchAct();
   });
 }
 
@@ -623,9 +724,9 @@ function pickTarget(){
   return act[act.length-1];
 }
 function distractors(t,n,box,qt){
-  var pool=(t.kind==='L'?LET:(t.kind==='N'?NUM:COL)).filter(function(x){return x!==t&&!(qt==='initial'&&HOMO[t.glyph]===x.glyph);}),out=[];
-  if(t.kind==='L'&&box>=2&&CONF[t.glyph]){var cg=rnd(CONF[t.glyph].split(''));
-    var c=pool.filter(function(l){return l.glyph===cg;})[0];if(c)out.push(c);}
+  var pool=(t.kind==='L'?LET:(t.kind==='N'?NUM:COL)).filter(function(x){return x!==t&&!(qt==='initial'&&(HOMO[t.base]||'').indexOf(x.base)>=0);}),out=[];
+  if(t.kind==='L'&&box>=2&&CONF[t.base]){var cg=rnd(CONF[t.base].split(''));
+    var c=pool.filter(function(l){return l.base===cg;})[0];if(c)out.push(c);}
   if(t.kind==='N'){var near=pool.filter(function(x){return Math.abs(x.n-t.n)<=2;});shuffle(near);
     while(out.length<n&&near.length)out.push(near.pop());}
   shuffle(pool);
@@ -648,7 +749,7 @@ function nextRound(){
   if(roundsDone%5===3&&spellChars.length>=2&&has('L')){startSpell();return;}
   var it=pickTarget(),box=boxOf(it);target=it;lastTarget=it;firstTry=true;hinted=false;
   if(box===0)qtype='intro';
-  else if(it.kind==='L')qtype=(box>=2&&Math.random()<.5)?'initial':'id';
+  else if(it.kind==='L')qtype=(box>=2&&it.word&&Math.random()<.5)?'initial':'id';
   else if(it.kind==='C')qtype=(box>=2&&Math.random()<.5)?'obj':'id';
   else qtype=Math.random()<.6?'count':'id';
   var n=box===0?2:(box>=3?4:3);
@@ -657,28 +758,26 @@ function nextRound(){
   var ready=150+opts.length*150+500;
   if(qtype==='intro'){
     hinted=true;
-    if(it.kind==='L'){setBubble('<span class="g">'+it.glyph+'</span><span class="e">'+it.emoji+'</span>'+wordHTML(it));
-      lastPrompt=[TXT.thisL+' '+it.name+',',TXT.like+' '+it.word+'.',TXT.where+' '+it.name+'?'];}
-    else if(it.kind==='C'){setBubble(itemHTML(it)+'<span class="e">'+it.emoji+'</span>'+nameHTML(it));
-      lastPrompt=[TXT.thisC+' '+it.name+',',TXT.like+' '+it.word+'.',TXT.where+' '+it.name+'?'];}
-    else{setBubble('<span class="g">'+it.glyph+'</span><span class="w">'+it.name+'</span>');showApples(it.n,120,false);
-      lastPrompt=[TXT.thisN+' '+it.name+'.',TXT.where+' '+it.name+'?'];}
+    if(it.kind==='L')setBubble('<span class="g">'+it.glyph+'</span>'+(it.emoji?'<span class="e">'+it.emoji+'</span>':'')+wordHTML(it));
+    else if(it.kind==='C')setBubble(itemHTML(it)+'<span class="e">'+it.emoji+'</span>'+nameHTML(it));
+    else{setBubble('<span class="g">'+it.glyph+'</span><span class="w">'+it.name+'</span>');showApples(it.n,120,false);}
+    lastPrompt=SP.intro(it);
     later(ready,function(){if(rid===roundId)mascotPoint(targetBlock());});
   }else if(qtype==='id'){
     setBubble('<span class="e">👂</span><span class="g">?</span>');
-    lastPrompt=(it.kind==='L'?TXT.whereL:(it.kind==='N'?TXT.whereN:TXT.whereC))+' '+it.name+'?';
+    lastPrompt=SP.id(it);
     if(!canSpeak())showHint();else later(6000,function(){if(rid===roundId)showHint();});
   }else if(qtype==='initial'){
-    setBubble('<span class="e">'+it.emoji+'</span><span class="w">'+TXT.whichL+'</span>');
-    lastPrompt=[it.word+'.',TXT.starts+' '+it.word+'?'];
+    setBubble('<span class="e">'+it.emoji+'</span><span class="w">'+LG.d.whichL+'</span>');
+    lastPrompt=SP.initial(it);
     later(8000,function(){if(rid===roundId)showHint();});
   }else if(qtype==='obj'){
-    hinted=true;setBubble('<span class="e">'+it.emoji+'</span><span class="w">'+TXT.whichC+'</span>');
-    lastPrompt=TXT.colorOf+' '+it.wordQ+'?';
+    hinted=true;setBubble('<span class="e">'+it.emoji+'</span><span class="w">'+LG.d.whichC+'</span>');
+    lastPrompt=SP.obj(it);
     later(9000,function(){if(rid===roundId)showHint();});
   }else{
-    hinted=true;setBubble('<span class="e">🍎</span><span class="w">'+TXT.howManyShort+'</span>');showApples(it.n,120,false);
-    lastPrompt=TXT.howMany;
+    hinted=true;setBubble('<span class="e">🍎</span><span class="w">'+LG.d.howMany+'</span>');showApples(it.n,120,false);
+    lastPrompt=LG.t.howMany;
   }
   say(lastPrompt,true);touchAct();
   later(ready,function(){if(rid===roundId){locked=false;touchAct();}});
@@ -692,19 +791,17 @@ function tapBig(b){
     sfx.ok();toFocus(b);mascotTo(-Math.min(halfW(FZ)-.65,1.7),1.5,FZ);mascotCheer();
     blocks.slice().forEach(function(o){if(o!==b)shrink(o);});
     later(500,function(){shock(0,.1,FZ+.1);burst(0,.3,FZ+.2,45);});
-    if(it.kind==='L'){setBubble('<span class="g">'+it.glyph+'</span>'+wordHTML(it));
-      later(650,function(){popEmoji(it.emoji,b.focusScale||1.3);});
-      say([rnd(PRAISE),it.name+', '+TXT.like+' '+it.word+'.']);}
-    else if(it.kind==='C'){setBubble(itemHTML(it)+nameHTML(it));
-      later(650,function(){popEmoji(it.emoji,b.focusScale||1.3);});
-      say([rnd(PRAISE),it.name+', '+TXT.like+' '+it.word+'.']);}
-    else{setBubble('<span class="g">'+it.glyph+'</span><span class="w">'+it.name+'</span>');say([rnd(PRAISE),it.name+'.']);}
+    if(it.kind==='L')setBubble('<span class="g">'+it.glyph+'</span>'+wordHTML(it));
+    else if(it.kind==='C')setBubble(itemHTML(it)+nameHTML(it));
+    else setBubble('<span class="g">'+it.glyph+'</span><span class="w">'+it.name+'</span>');
+    if(it.emoji&&it.kind!=='N')later(650,function(){popEmoji(it.emoji,b.focusScale||1.3);});
+    say([rnd(PRAISE)].concat(SP.reveal(it)));
     addStar();
     later(2700,function(){hideEmoji();shrink(b,function(){later(200,nextRound);});});
   }else{
     if(b.busy)return;
     firstTry=false;sfx.no();b.shake=1;
-    say([thisIs(b.item)+'.',TXT.again+'.']);
+    say(SP.wrong(b.item));
     showHint();
     later(550,function(){if(!b.dead)shrink(b);});
   }
@@ -712,10 +809,12 @@ function tapBig(b){
 
 /* --- "build your name" round --- */
 var spell=null,spellChars=[];
-function heChars(t){return (t||'').split('').filter(function(ch){return /[א-ת]/.test(ch);});}
-function charName(ch){var base=FINALS[ch]||ch,l=null;for(var i=0;i<LET.length;i++)if(LET[i].glyph===base)l=LET[i];
-  return l?(FINALS[ch]?l.name+' '+TXT.final:l.name):ch;}
-function spellAsk(){return TXT.whereL+' '+charName(spell.cs[spell.i])+'?';}
+function nameChars(t){return (t||'').split('').filter(function(ch){return LG.re.test(ch);});}
+var ANYRE=/[\u05D0-\u05EAA-Za-z\u0410-\u044F\u0401\u0451]/;
+function anyChars(t){return (t||'').split('').filter(function(ch){return ANYRE.test(ch);});}
+function charName(ch){var base=FINALS[ch]||ch.toUpperCase(),l=null;for(var i=0;i<LET.length;i++)if(LET[i].base===base)l=LET[i];
+  return l?(FINALS[ch]?fmt(LG.t.final,l):l.name):ch;}
+function spellAsk(){return fmt(LG.t.whereL,{name:charName(spell.cs[spell.i])});}
 function spellNextBlock(){if(!spell)return null;var need=spell.cs[spell.i];
   for(var i=0;i<blocks.length;i++){var b=blocks[i];if(!b.dead&&!b.busy&&b.item.glyph===need)return b;}return null;}
 function paintSpell(pop){var h='<span class="e">🧩</span><span class="nm">'+spell.cs.map(function(c,i){
@@ -729,7 +828,7 @@ function startSpell(){
   order.forEach(function(o,i){var b=makeBlock(o);place(b,i,order.length);popIn(b,150+i*120);});
   paintSpell(true);
   lastPrompt=spellAsk();
-  say([TXT.spellIntro+' '+save.big.name+'!',lastPrompt],true);touchAct();
+  say([LG.t.spellIntro,save.big.name+'!',lastPrompt],true);touchAct();
   later(150+order.length*120+500,function(){if(rid===roundId){locked=false;touchAct();}});
 }
 function tapSpell(b){
@@ -744,9 +843,9 @@ function tapSpell(b){
       bubble.innerHTML='<span class="e">🎉</span><span class="nm">'+cs.map(function(c){return '<b>'+c+'</b>';}).join('')+'</span>';
       later(450,function(){if(rid!==roundId)return;burst(0,1.5,2,60);mascotCheer();sfx.party();say([rnd(PRAISE),nm+'!']);addStar();});
       later(3800,function(){if(rid===roundId){spell=null;nextRound();}});
-    }else{paintSpell(false);lastPrompt=spellAsk();say([b.item.name+'!',lastPrompt]);}
+    }else{paintSpell(false);lastPrompt=spellAsk();say([b.item.name+'.',lastPrompt]);}
   }else{
-    sfx.no();b.shake=1;say([thisIs(b.item)+'.',spellAsk()]);
+    sfx.no();b.shake=1;say([SP.wrong(b.item)[0],spellAsk()]);
     var nb=spellNextBlock();mascotPoint(nb);
   }
 }
@@ -760,9 +859,9 @@ setInterval(function(){
   if(locked||(mode==='small'&&cur))return;
   if(now-lastAct>11000*(nudges+1)&&nudges<2){nudges++;
     if(mode==='big'){if(lastPrompt)say(lastPrompt);showHint();}
-    else{mascotCheer();sfx.giggle();var bb=blocks[Math.floor(Math.random()*blocks.length)];if(bb&&!bb.busy)bb.shake=.8;say(TXT.touch);}}
+    else{mascotCheer();sfx.giggle();var bb=blocks[Math.floor(Math.random()*blocks.length)];if(bb&&!bb.busy)bb.shake=.8;say(LG.t.touch);}}
 },1000);
-function openBreak(){brkOpen=true;hush();$('brk').style.display='flex';say(TXT.brk);}
+function openBreak(){brkOpen=true;hush();$('brk').style.display='flex';say(LG.t.brk);}
 $('brkGo').addEventListener('click',function(){brkOpen=false;$('brk').style.display='none';nextBreak=performance.now()+5*60*1000;touchAct();});
 $('brkHome').addEventListener('click',function(){brkOpen=false;$('brk').style.display='none';goHome();});
 
@@ -801,44 +900,55 @@ function paintPick(){var ps=document.querySelectorAll('.pick'),EM={dino:'🦖',h
 (function(){var ps=document.querySelectorAll('.pick');for(var i=0;i<ps.length;i++)ps[i].addEventListener('click',function(e){
   var c=e.target.getAttribute&&e.target.getAttribute('data-ch');if(c){save[this.getAttribute('data-p')].char=c;persist();paintPick();}});})();
 paintPick();
+function paintLang(){var ls=document.querySelectorAll('.langs');for(var i=0;i<ls.length;i++){var p=save[ls[i].getAttribute('data-p')],bs=ls[i].querySelectorAll('button');
+  for(var j=0;j<bs.length;j++)bs[j].classList.toggle('on',bs[j].getAttribute('data-l')===p.lang);}}
+(function(){var ls=document.querySelectorAll('.langs');for(var i=0;i<ls.length;i++)ls[i].addEventListener('click',function(e){
+  var l=e.target.getAttribute&&e.target.getAttribute('data-l');if(!l)return;save[this.getAttribute('data-p')].lang=l;persist();paintLang();renderProg();loadPack(l);});})();
+paintLang();
+['small','big'].forEach(function(k){loadPack(save[k].lang);});
 $('nameS').value=save.small.name||'';$('nameB').value=save.big.name||'';paintSeg();
 var TILECOL=['#ff5c8a','#ffb347','#2ec4b6','#9a7dff','#4da3ff','#ff6ad5','#3ccf8e','#ff8552'];
-function tilesHTML(t){var cs=heChars(t);
-  if(!cs.length)return (t&&t.trim())?'<span class="note">כתבו את השם באותיות עבריות</span>':'';
+function tilesHTML(t){var cs=anyChars(t);
+  if(!cs.length)return (t&&t.trim())?'<span class="note">כתבו את השם בעברית, באנגלית או ברוסית</span>':'';
   return cs.map(function(c,i){return '<i style="background:'+TILECOL[i%TILECOL.length]+'">'+c+'</i>';}).join('');}
 ['S','B'].forEach(function(k){var inp=$('name'+k),pr=k==='S'?'small':'big';
-  function upd(){var v=inp.value;$('tiles'+k).innerHTML=tilesHTML(v);$('npTiles').innerHTML=tilesHTML(v)||'<span class="note">…</span>';
+  function upd(){var v=inp.value,d=/[\u05D0-\u05EA]/.test(anyChars(v)[0]||'א')?'rtl':'ltr';$('tiles'+k).innerHTML=tilesHTML(v);$('tiles'+k).style.direction=d;
+    $('npTiles').innerHTML=tilesHTML(v)||'<span class="note">…</span>';$('npTiles').style.direction=d;
     save[pr].name=v.trim();persist();}
   inp.addEventListener('input',upd);
   inp.addEventListener('focus',function(){upd();$('namePrev').style.display='flex';
     setTimeout(function(){try{inp.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}},350);});
   inp.addEventListener('blur',function(){$('namePrev').style.display='none';});
   inp.addEventListener('keydown',function(e){if(e.key==='Enter')inp.blur();});
-  $('tiles'+k).innerHTML=tilesHTML(inp.value);});
-function renderProg(){var el=$('prog');if(!el)return;var bx=save.big.boxes,cnt={n:0,p:0,l:0,k:0};
+  upd();$('namePrev').style.display='none';});
+function renderProg(){var el=$('prog');if(!el)return;var bx=save.big.boxes,cnt={n:0,p:0,l:0,k:0},B=buildLang(save.big.lang||'he');
   function chip(it){var v=bx[it.id],c=v==null?'n':(v>=3?'k':(v>=1?'l':'p'));cnt[c]++;
     return it.kind==='C'?'<i class="c '+c+'" style="background:'+it.hex+'"></i>':'<i class="'+c+'">'+it.glyph+'</i>';}
-  var h=LET.map(chip).join('')+NUM.map(chip).join('')+COL.map(chip).join('');
-  el.innerHTML='<div class="ptitle">התקדמות במצב גדולים'+(save.big.name?' – '+esc(save.big.name):'')+'</div><div class="pgrid">'+h+'</div>'+
+  var h=B.L.map(chip).join('')+B.N.map(chip).join('')+B.C.map(chip).join('');
+  el.innerHTML='<div class="ptitle">התקדמות במצב גדולים'+(save.big.name?' – '+esc(save.big.name):'')+' ('+LANGS[save.big.lang||'he'].label+')</div><div class="pgrid">'+h+'</div>'+
     '<div class="plegend"><span><i class="pgrid k" style="border-radius:4px;background:#ffc94d"></i>יודע '+cnt.k+'</span><span><i style="border-radius:4px;background:#d4e6ff"></i>לומד '+cnt.l+'</span><span><i style="border-radius:4px;background:#ffd6e0"></i>מתרגל '+cnt.p+'</span><span><i style="border-radius:4px;background:#eeecf7"></i>עוד לא '+cnt.n+'</span></div>';}
 renderProg();
 $('vrate').value=String(save.rate);if(!$('vrate').value)$('vrate').value='0.8';
 $('vrate').addEventListener('change',function(){save.rate=parseFloat(this.value)||.8;persist();});
-$('vtest').addEventListener('click',function(){initAudio();loadVoices();say(TXT.test);setTimeout(loadVoices,600);});
+$('vtest').addEventListener('click',function(){initAudio();loadVoices();setTimeout(loadVoices,600);say(LANGS.he.t.test,false,'he');
+  Promise.all([loadPack('en'),loadPack('ru')]).then(function(){say(LANGS.en.t.test,true,'en');say(LANGS.ru.t.test,true,'ru');});});
 if(hasTTS)loadVoices();else paintVoice();
 function start(m){
   initAudio();if(hasTTS)loadVoices();
   save.small.name=$('nameS').value.trim();save.big.name=$('nameB').value.trim();persist();
   mode=m;gen++;locked=true;lastTarget=null;spell=null;roundsDone=0;seenSmall={};cats=save[m].cats.slice();
+  setLang(save[m].lang);bubble.dir=LG.dir;bubble.lang=lang;
   var nm=(m==='small'?save.small:save.big).name;
-  nameLetters=parseName(nm);spellChars=heChars(nm);if(spellChars.length>7)spellChars=[];
+  nameLetters=parseName(nm);spellChars=nameChars(nm);if(spellChars.length>7||spellChars.length!==anyChars(nm).length)spellChars=[];
   setChar((m==='small'?save.small:save.big).char);M.position.set(mT.x,7,mT.z);
   $('menu').style.display='none';$('hud').style.display='flex';$('namePrev').style.display='none';paintStars();
   nextBreak=performance.now()+BREAK_MS;touchAct();
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   var begin=function(){if(m==='small')startSmall();else nextRound();};
-  if(nm){setBubble('<span class="e">👋</span><span class="w">'+esc(nm)+'</span>');say(TXT.hello+' '+nm+'!');mascotCheer();later(1800,begin);}
-  else begin();
+  var greet=function(){if(nm){setBubble('<span class="e">👋</span><span class="w">'+esc(nm)+'</span>');say([LG.t.hello,nm+'!']);mascotCheer();later(1800,begin);}else begin();};
+  if(lang!=='he'&&!PACK[lang]){setBubble('<span class="e">⏳</span>');var gone=false;
+    loadPack(lang).then(function(){if(!gone){gone=true;greet();}});later(5000,function(){if(!gone){gone=true;greet();}});}
+  else greet();
 }
 $('goS').addEventListener('click',function(){start('small');});
 $('goB').addEventListener('click',function(){start('big');});
