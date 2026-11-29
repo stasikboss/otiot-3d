@@ -166,7 +166,9 @@ details button,details select{border:0;background:#ece8ff;border-radius:12px;pad
     <p><b>שפת הלימוד:</b> לכל ילד בוחרים עברית, אנגלית או רוסית. באנגלית וברוסית הדיבור הוא הקלטה של קול טבעי (נטען פעם אחת, כ־3 מ"ב). בעברית הדיבור הוא קול המכשיר עם טקסט מנוקד.</p>
     <p><b>מה מתרגלים:</b> בכל כרטיס בוחרים אותיות, מספרים, צבעים או כל שילוב. כשבוחרים כמה, כל מסך מציג סוג אחד בלבד, והסוגים מתחלפים.</p>
     <p><b>צבעים:</b> רק קוביות הצבעים צבועות. קוביות האותיות והמספרים תמיד בצבע שמנת אחיד, כדי שצבע הקובייה לא יבלבל. בגדולים יש גם שאלות כמו "מה הצבע של הבננה?".</p>
-    <p><b>שם:</b> אותיות השם נלמדות ראשונות. בגדולים, כל כמה סבבים מגיע סבב "בונים את השם": בוחרים את אותיות השם לפי הסדר. אחרי רבע שעה של משחק מופיעה הצעה להפסקה. ההתקדמות נשמרת במכשיר הזה בלבד.</p>
+    <p><b>בונים מילים:</b> בגדולים, כל ארבעה סבבים מגיע סבב בנייה: פעם השם של הילד ופעם מילה קצרה עם ציור (דג, בית, cat, кот…). בוחרים את האותיות לפי הסדר. המילים מתארכות בהדרגה כשהילד מצליח, ולפעמים יש קובייה אחת מיותרת.</p>
+    <p><b>צבעים:</b> לכל צבע יש כמה דוגמאות (אדום: תות, תפוח, עגבנייה, כבאית) שמתחלפות בכל פעם.</p>
+    <p><b>שם:</b> אותיות השם נלמדות ראשונות. אחרי רבע שעה של משחק מופיעה הצעה להפסקה. ההתקדמות נשמרת במכשיר הזה בלבד.</p>
     <div id="prog"></div>
     <button id="reset">איפוס התקדמות</button>
   </details>
@@ -186,7 +188,7 @@ var $=function(id){return document.getElementById(id);};
 /* ---------- content: Hebrew (fully pointed), English, Russian ---------- */
 /*LANGDATA-START*/
 var COLHEX=['#e8312f','#1f6fe5','#ffd319','#25b33f','#ff7f11','#8a3fd6','#ff7fbf','#8b5a2b','#1d1d24','#f4f4f8'];
-var COLEMO=['🍓','🌊','🍌','🐸','🥕','🍇','🦩','🐻','🌃','⛄'];
+var COLEX=[['🍓','🍎','🍅','🚒'],['🌊','🐳','🫐','💧'],['🍌','🍋','🐥','🌻'],['🐸','🥒','🥦','🐢'],['🥕','🍊','🎃','🦊'],['🍇','🍆'],['🦩','🐷','🌸'],['🐻','🍫','🐴','🌰'],['🌃','🎩','🕷️'],['⛄','🥛','☁️','🐑']];
 var LANGS={
  he:{code:'he-IL',dir:'rtl',label:'עברית',re:/[א-ת]/,
   letters:[['א','א','אָלֶף','אַרְיֵה','🦁'],['ב','ב','בֵּית','בָּנָנָה','🍌'],['ג','ג','גִּימֶל','גָּמָל','🐫'],['ד','ד','דָּלֶת','דָּג','🐟'],
@@ -195,8 +197,19 @@ var LANGS={
    ['ס','ס','סָמֶךְ','סוּס','🐴'],['ע','ע','עַיִן','עֵץ','🌳'],['פ','פ','פֵּא','פִּיל','🐘'],['צ','צ','צָדִי','צָב','🐢'],['ק','ק','קוֹף','קוֹף','🐒'],
    ['ר','ר','רֵישׁ','רַכֶּבֶת','🚂'],['ש','ש','שִׁין','שֶׁמֶשׁ','☀️'],['ת','ת','תָּו','תַּפּוּחַ','🍎']],
   nums:['אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ','שֵׁשׁ','שֶׁבַע','שְׁמוֹנֶה','תֵּשַׁע','עֶשֶׂר'],
-  colors:[['אָדֹם','תּוּת','הַתּוּת'],['כָּחֹל','יָם','הַיָּם'],['צָהֹב','בָּנָנָה','הַבָּנָנָה'],['יָרֹק','צְפַרְדֵּעַ','הַצְּפַרְדֵּעַ'],['כָּתֹם','גֶּזֶר','הַגֶּזֶר'],
-   ['סָגֹל','עֲנָבִים','הָעֲנָבִים'],['וָרֹד','פְּלָמִינְגּוֹ','הַפְּלָמִינְגּוֹ'],['חוּם','דֹּב','הַדֹּב'],['שָׁחֹר','לַיְלָה','הַלַּיְלָה'],['לָבָן','שֶׁלֶג','הַשֶּׁלֶג']],
+  colors:[['אָדֹם',[['תּוּת','הַתּוּת'],['תַּפּוּחַ','הַתַּפּוּחַ'],['עַגְבָנִיָּה','הָעַגְבָנִיָּה'],['כַּבָּאִית','הַכַּבָּאִית']]],
+   ['כָּחֹל',[['יָם','הַיָּם'],['לִוְיָתָן','הַלִּוְיָתָן'],['אֻכְמָנִיּוֹת','הָאֻכְמָנִיּוֹת'],['טִפַּת מַיִם','טִפַּת הַמַּיִם']]],
+   ['צָהֹב',[['בָּנָנָה','הַבָּנָנָה'],['לִימוֹן','הַלִּימוֹן'],['אֶפְרוֹחַ','הָאֶפְרוֹחַ'],['חַמָּנִיָּה','הַחַמָּנִיָּה']]],
+   ['יָרֹק',[['צְפַרְדֵּעַ','הַצְּפַרְדֵּעַ'],['מְלָפְפוֹן','הַמְּלָפְפוֹן'],['בְּרוֹקוֹלִי','הַבְּרוֹקוֹלִי'],['צָב','הַצָּב']]],
+   ['כָּתֹם',[['גֶּזֶר','הַגֶּזֶר'],['תַּפּוּז','הַתַּפּוּז'],['דְּלַעַת','הַדְּלַעַת'],['שׁוּעָל','הַשּׁוּעָל']]],
+   ['סָגֹל',[['עֲנָבִים','הָעֲנָבִים'],['חָצִיל','הֶחָצִיל']]],
+   ['וָרֹד',[['פְּלָמִינְגּוֹ','הַפְּלָמִינְגּוֹ'],['חֲזִיר','הַחֲזִיר'],['פֶּרַח','הַפֶּרַח']]],
+   ['חוּם',[['דֹּב','הַדֹּב'],['שׁוֹקוֹלָד','הַשּׁוֹקוֹלָד'],['סוּס','הַסּוּס'],['עַרְמוֹן','הָעַרְמוֹן']]],
+   ['שָׁחֹר',[['לַיְלָה','הַלַּיְלָה'],['כּוֹבַע','הַכּוֹבַע'],['עַכָּבִישׁ','הָעַכָּבִישׁ']]],
+   ['לָבָן',[['שֶׁלֶג','הַשֶּׁלֶג'],['חָלָב','הֶחָלָב'],['עָנָן','הֶעָנָן'],['כֶּבֶשׂ','הַכֶּבֶשׂ']]]],
+  words:[['דג','דָּג','🐟'],['ים','יָם','🌊'],['עץ','עֵץ','🌳'],['לב','לֵב','❤️'],['דב','דֹּב','🐻'],['סוס','סוּס','🐴'],['בית','בַּיִת','🏠'],['פיל','פִּיל','🐘'],
+   ['שמש','שֶׁמֶשׁ','☀️'],['אבא','אַבָּא','👨'],['אמא','אִמָּא','👩'],['ירח','יָרֵחַ','🌙'],['חלב','חָלָב','🥛'],['תות','תּוּת','🍓'],['ספר','סֵפֶר','📖'],
+   ['גמל','גָּמָל','🐫'],['כלב','כֶּלֶב','🐶'],['כדור','כַּדּוּר','⚽'],['חתול','חָתוּל','🐱'],['בננה','בָּנָנָה','🍌']],
   conf:{'ב':'כ','כ':'ב','ד':'ר','ר':'ד','ה':'חת','ח':'הת','ת':'חה','ו':'זי','ז':'ו','ג':'נ','נ':'ג','ס':'ט','ט':'ס','ע':'צ','צ':'ע'},
   homo:{'א':'ע','ע':'א','כ':'ק','ק':'כ','ט':'ת','ת':'ט'},
   finals:{'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},
@@ -204,7 +217,7 @@ var LANGS={
   t:{thisL:'זוֹ הָאוֹת {n}.',thisN:'זֶה הַמִּסְפָּר {n}.',thisC:'זֶה {n}.',likeL:'כְּמוֹ {w}.',likeC:'כְּמוֹ {w}.',
    whereL:'אֵיפֹה הָאוֹת {n}?',whereN:'אֵיפֹה הַמִּסְפָּר {n}?',whereC:'אֵיפֹה הַצֶּבַע {n}?',where:'אֵיפֹה {n}?',
    startsQ:'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה {w}?',colorOf:'מָה הַצֶּבַע שֶׁל {q}?',howMany:'כַּמָּה תַּפּוּחִים יֵשׁ?',
-   touch:'גְּעוּ בַּקֻּבִּיָּה!',again:'נְנַסֶּה שׁוּב.',hello:'שָׁלוֹם',spellIntro:'בּוֹאוּ נִבְנֶה אֶת הַשֵּׁם',final:'{n} סוֹפִית',
+   touch:'גְּעוּ בַּקֻּבִּיָּה!',again:'נְנַסֶּה שׁוּב.',hello:'שָׁלוֹם',spellIntro:'בּוֹאוּ נִבְנֶה אֶת הַשֵּׁם',spellWord:'בּוֹאוּ נִבְנֶה אֶת הַמִּלָּה {w}!',final:'{n} סוֹפִית',
    brk:'כָּל הַכָּבוֹד! הִגִּיעַ זְמַן לְהַפְסָקָה.',test:'שָׁלוֹם! אֲנִי מוּכָן לְשַׂחֵק. אָלֶף, בֵּית, גִּימֶל.'},
   d:{touch:'גְּעוּ בַּקֻּבִּיָּה',whichL:'בְּאֵיזוֹ אוֹת?',whichC:'אֵיזֶה צֶבַע?',howMany:'כַּמָּה?'}},
  en:{code:'en-US',dir:'ltr',label:'English',re:/[A-Za-z]/,
@@ -214,16 +227,26 @@ var LANGS={
    ['P','Pp','P','pig','🐷'],['Q','Qq','Q','queen','👸'],['R','Rr','R','rabbit','🐰'],['S','Ss','S','sun','☀️'],['T','Tt','T','tiger','🐯'],
    ['U','Uu','U','umbrella','☂️'],['V','Vv','V','violin','🎻'],['W','Ww','W','whale','🐳'],['X','Xx','X','x-ray','🩻'],['Y','Yy','Y','yo-yo','🪀'],['Z','Zz','Z','zebra','🦓']],
   nums:['one','two','three','four','five','six','seven','eight','nine','ten'],
-  colors:[['red','a strawberry','is the strawberry'],['blue','the sea','is the sea'],['yellow','a banana','is the banana'],['green','a frog','is the frog'],
-   ['orange','a carrot','is the carrot'],['purple','grapes','are the grapes'],['pink','a flamingo','is the flamingo'],['brown','a bear','is the bear'],
-   ['black','the night','is the night'],['white','snow','is the snow']],
+  colors:[['red',[['a strawberry','is the strawberry'],['an apple','is the apple'],['a tomato','is the tomato'],['a fire truck','is the fire truck']]],
+   ['blue',[['the sea','is the sea'],['a whale','is the whale'],['blueberries','are the blueberries'],['a water drop','is the water drop']]],
+   ['yellow',[['a banana','is the banana'],['a lemon','is the lemon'],['a chick','is the chick'],['a sunflower','is the sunflower']]],
+   ['green',[['a frog','is the frog'],['a cucumber','is the cucumber'],['broccoli','is the broccoli'],['a turtle','is the turtle']]],
+   ['orange',[['a carrot','is the carrot'],['an orange','is the orange'],['a pumpkin','is the pumpkin'],['a fox','is the fox']]],
+   ['purple',[['grapes','are the grapes'],['an eggplant','is the eggplant']]],
+   ['pink',[['a flamingo','is the flamingo'],['a pig','is the pig'],['a flower','is the flower']]],
+   ['brown',[['a bear','is the bear'],['chocolate','is the chocolate'],['a horse','is the horse'],['a chestnut','is the chestnut']]],
+   ['black',[['the night','is the night'],['a top hat','is the hat'],['a spider','is the spider']]],
+   ['white',[['snow','is the snow'],['milk','is the milk'],['a cloud','is the cloud'],['a sheep','is the sheep']]]],
+  words:[['cat','cat','🐱'],['dog','dog','🐶'],['sun','sun','☀️'],['bus','bus','🚌'],['pig','pig','🐷'],['cow','cow','🐮'],['hat','hat','🎩'],['bed','bed','🛏️'],
+   ['car','car','🚗'],['egg','egg','🥚'],['mom','mom','👩'],['dad','dad','👨'],['fish','fish','🐟'],['ball','ball','⚽'],['frog','frog','🐸'],['duck','duck','🦆'],
+   ['cake','cake','🎂'],['star','star','⭐'],['moon','moon','🌙'],['tree','tree','🌳']],
   conf:{B:'DP',D:'B',P:'QB',Q:'P',M:'NW',N:'MU',W:'M',U:'N',E:'F',F:'E',I:'LJ',L:'I',J:'I'},
   homo:{C:'KS',K:'CQ',Q:'K',S:'C'},finals:{},
   praise:['Great job!','Well done!','Awesome!',"That's right!",'You did it!'],
   t:{thisL:'This is the letter {n}.',thisN:'This is the number {n}.',thisC:'This is {n}.',likeL:'As in {w}.',likeC:'Like {w}.',
    whereL:'Where is the letter {n}?',whereN:'Where is the number {n}?',whereC:'Where is {n}?',where:'Where is {n}?',
    startsQ:'Which letter does {w} start with?',colorOf:'What color {q}?',howMany:'How many apples are there?',
-   touch:'Touch a block!',again:'Try again!',hello:'Hello',spellIntro:"Let's build the name",final:'{n}',
+   touch:'Touch a block!',again:'Try again!',hello:'Hello',spellIntro:"Let's build the name",spellWord:"Let's build the word {w}!",final:'{n}',
    brk:'Great job! Time for a little break.',test:'Hello! I am ready to play. A, B, C.'},
   d:{touch:'Touch a block',whichL:'Which letter?',whichC:'What color?',howMany:'How many?'}},
  ru:{code:'ru-RU',dir:'ltr',label:'Русский',re:/[А-яЁё]/,
@@ -235,15 +258,26 @@ var LANGS={
    ['Ш','Шш','ша','шар','🎈'],['Щ','Щщ','ща','щенок','🐶'],['Ъ','Ъъ','твёрдый знак',null,''],['Ы','Ыы','ы',null,''],['Ь','Ьь','мягкий знак',null,''],
    ['Э','Ээ','э','эскимо','🍦'],['Ю','Юю','ю','юбка','👗'],['Я','Яя','я','яблоко','🍎']],
   nums:['один','два','три','четыре','пять','шесть','семь','восемь','девять','десять'],
-  colors:[['красный','клубника','клубника'],['синий','море','море'],['жёлтый','банан','банан'],['зелёный','лягушка','лягушка'],['оранжевый','морковка','морковка'],
-   ['фиолетовый','виноград','виноград'],['розовый','фламинго','фламинго'],['коричневый','медведь','медведь'],['чёрный','ночь','ночь'],['белый','снег','снег']],
+  colors:[['красный',[['клубника','клубника'],['яблоко','яблоко'],['помидор','помидор'],['пожарная машина','пожарная машина']]],
+   ['синий',[['море','море'],['кит','кит'],['черника','черника'],['капля','капля']]],
+   ['жёлтый',[['банан','банан'],['лимон','лимон'],['цыплёнок','цыплёнок'],['подсолнух','подсолнух']]],
+   ['зелёный',[['лягушка','лягушка'],['огурец','огурец'],['брокколи','брокколи'],['черепаха','черепаха']]],
+   ['оранжевый',[['морковка','морковка'],['апельсин','апельсин'],['тыква','тыква'],['лиса','лиса']]],
+   ['фиолетовый',[['виноград','виноград'],['баклажан','баклажан']]],
+   ['розовый',[['фламинго','фламинго'],['поросёнок','поросёнок'],['цветок','цветок']]],
+   ['коричневый',[['медведь','медведь'],['шоколад','шоколад'],['лошадь','лошадь'],['каштан','каштан']]],
+   ['чёрный',[['ночь','ночь'],['шляпа','шляпа'],['паук','паук']]],
+   ['белый',[['снег','снег'],['молоко','молоко'],['облако','облако'],['овечка','овечка']]]],
+  words:[['кот','кот','🐱'],['дом','дом','🏠'],['сыр','сыр','🧀'],['лес','лес','🌲'],['мяч','мяч','⚽'],['сок','сок','🧃'],['жук','жук','🪲'],['кит','кит','🐳'],
+   ['нос','нос','👃'],['суп','суп','🍲'],['мама','мама','👩'],['папа','папа','👨'],['рыба','рыба','🐟'],['сова','сова','🦉'],['луна','луна','🌙'],['лиса','лиса','🦊'],
+   ['утка','утка','🦆'],['торт','торт','🎂']],
   conf:{'Б':'В','В':'Б','Ш':'Щ','Щ':'Ш','И':'Й','Й':'И','Е':'Ё','Ё':'Е','Ь':'Ъ','Ъ':'Ь','П':'Н','Н':'П','З':'Э','Э':'З'},
   homo:{},finals:{},
   praise:['Молодец!','Отлично!','Умница!','Правильно!','Супер!'],
   t:{thisL:'Это буква {n}.',thisN:'Это число {n}.',thisC:'Это {n} цвет.',likeL:'Как {w}.',likeC:'Как {w}.',
    whereL:'Где буква {n}?',whereN:'Где число {n}?',whereC:'Где {n} цвет?',where:'Где {n}?',
    startsQ:'С какой буквы начинается слово {w}?',colorOf:'Какого цвета {q}?',howMany:'Сколько здесь яблок?',
-   touch:'Нажми на кубик!',again:'Попробуй ещё раз!',hello:'Привет',spellIntro:'Давай соберём имя',final:'{n}',
+   touch:'Нажми на кубик!',again:'Попробуй ещё раз!',hello:'Привет',spellIntro:'Давай соберём имя',spellWord:'Давай соберём слово {w}!',final:'{n}',
    brk:'Молодец! Пора немного отдохнуть.',test:'Привет! Давай играть. А, Б, В.'},
   d:{touch:'Нажми на кубик',whichL:'Какая буква?',whichC:'Какой цвет?',howMany:'Сколько?'}}
 };
@@ -252,8 +286,12 @@ function buildLang(k){if(BUILT[k])return BUILT[k];var L=LANGS[k],pre=k==='he'?''
   var out={
    L:L.letters.map(function(r,i){return {id:pre+'L'+i,kind:'L',base:r[0],glyph:r[1],name:r[2],word:r[3]||null,emoji:r[4]||''};}),
    N:L.nums.map(function(n,i){return {id:pre+'N'+(i+1),kind:'N',base:String(i+1),glyph:String(i+1),n:i+1,name:n};}),
-   C:L.colors.map(function(r,i){return {id:pre+'C'+i,kind:'C',base:'',glyph:'',name:r[0],word:r[1],wordQ:r[2],hex:COLHEX[i],emoji:COLEMO[i]};})};
+   C:L.colors.map(function(r,i){var ex=r[1].map(function(p,j){return {word:p[0],wordQ:p[1],emoji:COLEX[i][j]};});
+     return {id:pre+'C'+i,kind:'C',base:'',glyph:'',name:r[0],word:ex[0].word,wordQ:ex[0].wordQ,emoji:ex[0].emoji,hex:COLHEX[i],ex:ex};}),
+   W:L.words.map(function(w){return {cs:w[0].split(''),label:w[0],spoken:w[1],emoji:w[2]};})};
   BUILT[k]=out;return out;}
+function pickEx(it){if(it.kind!=='C'||!it.ex)return;var o=it.ex.filter(function(e){return e.emoji!==it.emoji;});useEx(it,o.length?o[Math.floor(Math.random()*o.length)]:it.ex[0]);}
+function useEx(it,e){it.word=e.word;it.wordQ=e.wordQ;it.emoji=e.emoji;}
 function fmt(s,it){return s.replace('{n}',(it&&it.name)||'').replace('{w}',(it&&it.word)||'').replace('{q}',(it&&it.wordQ)||'');}
 function phrases(L){var t=L.t;function k3(it,a,b,c){return it.kind==='L'?a:(it.kind==='N'?b:c);}
   var P={
@@ -269,15 +307,17 @@ function phrases(L){var t=L.t;function k3(it,a,b,c){return it.kind==='L'?a:(it.k
 function allPhrases(k){var L=LANGS[k],b=buildLang(k),P=phrases(L),s={},add=function(x){(Array.isArray(x)?x:[x]).forEach(function(y){if(y)s[y]=1;});};
   ['touch','again','howMany','hello','spellIntro','brk','test'].forEach(function(x){add(L.t[x]);});add(L.praise);
   b.L.concat(b.N,b.C).forEach(function(it){add(P.reveal(it));add(P.intro(it));add(P.id(it));add(P.wrong(it));
-    if(it.kind==='L'&&it.word)add(P.initial(it));if(it.kind==='C')add(P.obj(it));if(it.kind==='N')add(P.count(it));});
+    if(it.kind==='L'&&it.word)add(P.initial(it));if(it.kind==='N')add(P.count(it));
+    if(it.kind==='C'){it.ex.forEach(function(e){useEx(it,e);add(P.reveal(it));add(P.intro(it));add(P.obj(it));});useEx(it,it.ex[0]);}});
+  b.W.forEach(function(w){add(fmt(L.t.spellWord,{word:w.spoken}));add(w.spoken+'!');});
   return Object.keys(s);}
 /*LANGDATA-END*/
 
 function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
   function c(v){return Math.max(0,Math.min(255,Math.round(v*f)));}return 'rgb('+c(r)+','+c(g)+','+c(b)+')';}
 var NEUTRAL=['#fffaf0','#ece3d3'],INK='#2b2840';
-var lang='he',LG,LET,NUM,COL,CONF,HOMO,FINALS,PRAISE,SP;
-function setLang(k){lang=LANGS[k]?k:'he';LG=LANGS[lang];var b=buildLang(lang);LET=b.L;NUM=b.N;COL=b.C;
+var lang='he',LG,LET,NUM,COL,WORDS,CONF,HOMO,FINALS,PRAISE,SP;
+function setLang(k){lang=LANGS[k]?k:'he';LG=LANGS[lang];var b=buildLang(lang);LET=b.L;NUM=b.N;COL=b.C;WORDS=b.W;
   CONF=LG.conf;HOMO=LG.homo;FINALS=LG.finals;PRAISE=LG.praise;SP=phrases(LG);}
 setLang('he');
 
@@ -287,7 +327,7 @@ try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);
   if(p&&p.small&&p.big){save=p;save.big.boxes=save.big.boxes||{};save.rate=save.rate||.8;}}}catch(e){}
 if(!save.prefill){save.prefill=1;if(!save.small.name)save.small.name='איתמר';if(!save.big.name)save.big.name='יונתן';}
 ['small','big'].forEach(function(k){var p=save[k];if(!p.cats||!p.cats.length){var c=save.content||'both';p.cats=c==='both'?['L','N','C']:[c];}});
-save.small.lang=save.small.lang||'he';save.big.lang=save.big.lang||'he';
+save.big.wl=save.big.wl||{};save.small.lang=save.small.lang||'he';save.big.lang=save.big.lang||'he';
 save.small.char=save.small.char||'dino';save.big.char=save.big.char||'hero';
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 
@@ -688,7 +728,7 @@ function tapSmall(b){
     lastPrompt=SP.reveal(it);say(lastPrompt);dur=it.word?3200:2200;
     if(it.emoji)later(700,function(){if(id===revealId)popEmoji(it.emoji,b.focusScale||1.3);});
   }else if(it.kind==='C'){
-    setBubble(itemHTML(it)+nameHTML(it));
+    pickEx(it);setBubble(itemHTML(it)+'<span class="e">'+it.emoji+'</span>'+nameHTML(it));
     lastPrompt=SP.reveal(it);say(lastPrompt);dur=3200;
     later(700,function(){if(id===revealId)popEmoji(it.emoji,b.focusScale||1.3);});
   }else{
@@ -746,8 +786,8 @@ var roundsDone=0;
 function nextRound(){
   clearBlocks();hideApples();hideEmoji();mascotHome();roundId++;var rid=roundId;spell=null;
   roundsDone++;
-  if(roundsDone%5===3&&spellChars.length>=2&&has('L')){startSpell();return;}
-  var it=pickTarget(),box=boxOf(it);target=it;lastTarget=it;firstTry=true;hinted=false;
+  if(roundsDone%4===2&&has('L')){var sp=chooseSpell();if(sp){startSpell(sp);return;}}
+  var it=pickTarget(),box=boxOf(it);target=it;lastTarget=it;firstTry=true;hinted=false;pickEx(it);
   if(box===0)qtype='intro';
   else if(it.kind==='L')qtype=(box>=2&&it.word&&Math.random()<.5)?'initial':'id';
   else if(it.kind==='C')qtype=(box>=2&&Math.random()<.5)?'obj':'id';
@@ -792,7 +832,7 @@ function tapBig(b){
     blocks.slice().forEach(function(o){if(o!==b)shrink(o);});
     later(500,function(){shock(0,.1,FZ+.1);burst(0,.3,FZ+.2,45);});
     if(it.kind==='L')setBubble('<span class="g">'+it.glyph+'</span>'+wordHTML(it));
-    else if(it.kind==='C')setBubble(itemHTML(it)+nameHTML(it));
+    else if(it.kind==='C')setBubble(itemHTML(it)+'<span class="e">'+it.emoji+'</span>'+nameHTML(it));
     else setBubble('<span class="g">'+it.glyph+'</span><span class="w">'+it.name+'</span>');
     if(it.emoji&&it.kind!=='N')later(650,function(){popEmoji(it.emoji,b.focusScale||1.3);});
     say([rnd(PRAISE)].concat(SP.reveal(it)));
@@ -817,18 +857,32 @@ function charName(ch){var base=FINALS[ch]||ch.toUpperCase(),l=null;for(var i=0;i
 function spellAsk(){return fmt(LG.t.whereL,{name:charName(spell.cs[spell.i])});}
 function spellNextBlock(){if(!spell)return null;var need=spell.cs[spell.i];
   for(var i=0;i<blocks.length;i++){var b=blocks[i];if(!b.dead&&!b.busy&&b.item.glyph===need)return b;}return null;}
-function paintSpell(pop){var h='<span class="e">🧩</span><span class="nm">'+spell.cs.map(function(c,i){
+function paintSpell(pop){var h='<span class="e">'+(spell.emoji||'🧩')+'</span><span class="nm">'+spell.cs.map(function(c,i){
     return i<spell.i?'<b>'+c+'</b>':(i===spell.i?'<u>'+c+'</u>':'<s>'+c+'</s>');}).join('')+'</span>';
   if(pop)setBubble(h);else bubble.innerHTML=h;}
-function startSpell(){
+var spellCount=0,lastWord='';
+function chooseSpell(){spellCount++;
+  var nameOK=spellChars.length>=2,words=WORDS||[];
+  if(nameOK&&(spellCount%2===1||!words.length))return {cs:spellChars.slice(),spoken:save.big.name,emoji:'',isName:true};
+  if(!words.length)return null;
+  var lvl=save.big.wl[lang]||0,minL=Math.min.apply(null,words.map(function(w){return w.cs.length;})),maxL=minL+Math.floor(lvl/3);
+  var pool=words.filter(function(w){return w.cs.length<=maxL&&w.label!==lastWord;});if(!pool.length)pool=words;
+  var w=rnd(pool);lastWord=w.label;return {cs:w.cs.slice(),spoken:w.spoken,emoji:w.emoji,isName:false};}
+function letterItem(ch,id){return {id:id,kind:'L',glyph:ch,name:charName(ch)};}
+function startSpell(sp){
   roundId++;var rid=roundId;target=null;locked=true;
-  spell={cs:spellChars.slice(),i:0};
-  var items=spell.cs.map(function(ch,i){return {id:'S'+i,kind:'L',glyph:ch,name:charName(ch)};});
+  spell={cs:sp.cs,i:0,emoji:sp.emoji,spoken:sp.spoken,isName:sp.isName,errs:0};
+  var items=spell.cs.map(function(ch,i){return letterItem(ch,'S'+i);});
+  if(!sp.isName&&spell.cs.length<=4){
+    /* one extra letter that is not in the word, so the child has to look, not just tap everything */
+    var used=spell.cs.map(function(c){return FINALS[c]||c.toUpperCase();});
+    var others=LET.filter(function(l){return used.indexOf(l.base)<0&&!!l.word;});
+    if(others.length){var x=rnd(others);items.push(letterItem(lang==='he'?x.base:x.base.toLowerCase(),'SX'));}}
   var order=shuffle(items.slice());
   order.forEach(function(o,i){var b=makeBlock(o);place(b,i,order.length);popIn(b,150+i*120);});
   paintSpell(true);
   lastPrompt=spellAsk();
-  say([LG.t.spellIntro,save.big.name+'!',lastPrompt],true);touchAct();
+  say(sp.isName?[LG.t.spellIntro,save.big.name+'!',lastPrompt]:[fmt(LG.t.spellWord,{word:sp.spoken}),lastPrompt],true);touchAct();
   later(150+order.length*120+500,function(){if(rid===roundId){locked=false;touchAct();}});
 }
 function tapSpell(b){
@@ -839,13 +893,15 @@ function tapSpell(b){
       b.g.scale.setScalar(Math.max(.001,s0*(1-e*.9)));b.g.rotation.y+=.3;},function(){killBlock(b);});
     spell.i++;mascotHome();
     if(spell.i>=spell.cs.length){
-      locked=true;var rid=roundId,nm=save.big.name,cs=spell.cs;
-      bubble.innerHTML='<span class="e">🎉</span><span class="nm">'+cs.map(function(c){return '<b>'+c+'</b>';}).join('')+'</span>';
-      later(450,function(){if(rid!==roundId)return;burst(0,1.5,2,60);mascotCheer();sfx.party();say([rnd(PRAISE),nm+'!']);addStar();});
+      locked=true;var rid=roundId,sp=spell,cs=spell.cs;
+      if(!sp.isName&&sp.errs<=1){save.big.wl[lang]=(save.big.wl[lang]||0)+1;persist();}
+      blocks.slice().forEach(function(o){if(o!==b&&!o.dead)shrink(o);});
+      bubble.innerHTML='<span class="e">'+(sp.emoji||'🎉')+'</span><span class="nm">'+cs.map(function(c){return '<b>'+c+'</b>';}).join('')+'</span>';
+      later(450,function(){if(rid!==roundId)return;burst(0,1.5,2,60);mascotCheer();sfx.party();say([rnd(PRAISE),sp.spoken+'!']);addStar();});
       later(3800,function(){if(rid===roundId){spell=null;nextRound();}});
     }else{paintSpell(false);lastPrompt=spellAsk();say([b.item.name+'.',lastPrompt]);}
   }else{
-    sfx.no();b.shake=1;say([SP.wrong(b.item)[0],spellAsk()]);
+    spell.errs++;sfx.no();b.shake=1;say([SP.wrong(b.item)[0],spellAsk()]);
     var nb=spellNextBlock();mascotPoint(nb);
   }
 }
@@ -936,7 +992,7 @@ if(hasTTS)loadVoices();else paintVoice();
 function start(m){
   initAudio();if(hasTTS)loadVoices();
   save.small.name=$('nameS').value.trim();save.big.name=$('nameB').value.trim();persist();
-  mode=m;gen++;locked=true;lastTarget=null;spell=null;roundsDone=0;seenSmall={};cats=save[m].cats.slice();
+  mode=m;gen++;locked=true;lastTarget=null;spell=null;roundsDone=0;spellCount=0;seenSmall={};cats=save[m].cats.slice();
   setLang(save[m].lang);bubble.dir=LG.dir;bubble.lang=lang;
   var nm=(m==='small'?save.small:save.big).name;
   nameLetters=parseName(nm);spellChars=nameChars(nm);if(spellChars.length>7||spellChars.length!==anyChars(nm).length)spellChars=[];
